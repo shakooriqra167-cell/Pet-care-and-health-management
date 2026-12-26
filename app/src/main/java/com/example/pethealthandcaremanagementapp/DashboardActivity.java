@@ -2,9 +2,12 @@ package com.example.pethealthandcaremanagementapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class DashboardActivity extends AppCompatActivity {
@@ -14,6 +17,10 @@ public class DashboardActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        int savedMode = getSharedPreferences("app_prefs", MODE_PRIVATE)
+                .getInt("night_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        AppCompatDelegate.setDefaultNightMode(savedMode);
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
@@ -60,5 +67,41 @@ public class DashboardActivity extends AppCompatActivity {
         tvTotalVaccines.setText(String.valueOf(dbHelper.getCountForUser(DatabaseHelper.TABLE_VACCINATIONS, userId)));
         tvTotalMedicines.setText(String.valueOf(dbHelper.getCountForUser(DatabaseHelper.TABLE_MEDICINES, userId)));
         tvUpcomingVisits.setText(String.valueOf(dbHelper.getUpcomingAppointmentsCount(userId)));
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_options_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.menu_webview) {
+            startActivity(new Intent(this, CareGuideWebViewActivity.class));
+            return true;
+        } else if (id == R.id.menu_api_sync) {
+            startActivity(new Intent(this, PetTipsApiActivity.class));
+            return true;
+        } else if (id == R.id.menu_dark_mode) {
+            int currentMode = AppCompatDelegate.getDefaultNightMode();
+            int nextMode = (currentMode == AppCompatDelegate.MODE_NIGHT_YES)
+                    ? AppCompatDelegate.MODE_NIGHT_NO
+                    : AppCompatDelegate.MODE_NIGHT_YES;
+            getSharedPreferences("app_prefs", MODE_PRIVATE)
+                    .edit()
+                    .putInt("night_mode", nextMode)
+                    .apply();
+            AppCompatDelegate.setDefaultNightMode(nextMode);
+            recreate();
+            return true;
+        } else if (id == R.id.menu_logout) {
+            sessionManager.logoutUser();
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
