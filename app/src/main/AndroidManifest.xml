@@ -20,57 +20,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false"
-            android:theme="@style/Theme.PetHealthAndCareManagementApp.NoActionBar" />
-        <activity
-            android:name=".RegisterActivity"
-            android:exported="false"
-            android:theme="@style/Theme.PetHealthAndCareManagementApp.NoActionBar" />
-        <activity
-            android:name=".DashboardActivity"
-            android:exported="false" />
-        <activity
-            android:name=".PetActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AddPetActivity"
-            android:exported="false" />
-        <activity
-            android:name=".PetDetailsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".VaccinationActivity"
-            android:exported="false" />
-        <activity
-            android:name=".MedicineActivity"
-            android:exported="false" />
-        <activity
-            android:name=".AppointmentActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ProfileActivity"
-            android:exported="false" />
-        <activity
-            android:name=".CareGuideWebViewActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".PetTipsApiActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ForgotPasswordActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ResetPasswordActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
