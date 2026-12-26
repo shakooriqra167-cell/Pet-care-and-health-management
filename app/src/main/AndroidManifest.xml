@@ -10,16 +10,33 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PetHealthAndCareManagementApp">
+
         <activity
             android:name=".SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.PetHealthAndCareManagementApp.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".ForgotPasswordActivity" android:exported="false" />
+        <activity android:name=".ResetPasswordActivity" android:exported="false" />
+        <activity android:name=".DashboardActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
+        <activity android:name=".PetActivity" android:exported="false" />
+        <activity android:name=".AddPetActivity" android:exported="false" />
+        <activity android:name=".PetDetailsActivity" android:exported="false" />
+        <activity android:name=".AppointmentActivity" android:exported="false" />
+        <activity android:name=".MedicineActivity" android:exported="false" />
+        <activity android:name=".VaccinationActivity" android:exported="false" />
+        <activity android:name=".CareGuideWebViewActivity" android:exported="false" />
+        <activity android:name=".PetTipsApiActivity" android:exported="false" />
+
     </application>
 
 </manifest>
